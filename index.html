@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Board — Painel Analítico Modular</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Pulse Board</h1>
+    <p>Importe CSV/JSON, calcule métricas locais e persista datasets com IndexedDB</p>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <label class="btn" for="fileInput">Importar CSV / JSON</label>
+      <input type="file" id="fileInput" accept=".csv,.json" hidden />
+      <button type="button" id="loadSampleBtn" class="btn btn-secondary">Carregar exemplo</button>
+      <input type="search" id="searchInput" class="search" placeholder="Pesquisar item..." aria-label="Pesquisar item" />
+      <select id="categoryFilter" aria-label="Filtrar por categoria">
+        <option value="all">Todas as categorias</option>
+      </select>
+      <button type="button" id="exportCsvBtn" class="btn btn-secondary">Exportar CSV</button>
+      <button type="button" id="exportJsonBtn" class="btn btn-secondary">Exportar JSON</button>
+      <button type="button" id="clearDbBtn" class="btn btn-danger">Limpar dados</button>
+    </section>
+
+    <p id="statusMsg" class="status" role="status"></p>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <section class="panel">
+      <h2>Distribuição por categoria</h2>
+      <div id="chartBars" class="bars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Registros</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn" data-sort="item">Item</button></th>
+              <th><button type="button" class="sort-btn" data-sort="category">Categoria</button></th>
+              <th><button type="button" class="sort-btn" data-sort="value">Valor</button></th>
+              <th><button type="button" class="sort-btn" data-sort="date">Data</button></th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
